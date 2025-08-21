@@ -1,0 +1,22 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native     # dùng file system cho nhanh; ??i sang git khi c?n
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:../config-repo
+        # ho?c dùng git:
+        # git:
+        #   uri: https://github.com/your-org/your-config-repo
+        #   default-label: main
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
